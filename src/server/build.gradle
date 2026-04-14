@@ -1,0 +1,15 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation project(':core')
+    implementation project(':shared')
+    implementation project(':api')
+    implementation project(':config')
+    implementation project(':database')
+}

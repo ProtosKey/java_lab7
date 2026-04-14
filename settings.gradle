@@ -1,0 +1,15 @@
+include 'config'
+include 'shared'
+include 'core'
+include 'api'
+include 'client'
+include 'database'
+include 'server'
+
+project(':config').projectDir = file('src/config')
+project(':shared').projectDir = file('src/shared')
+project(':core').projectDir = file('src/core')
+project(':api').projectDir = file('src/api')
+project(':client').projectDir = file('src/client')
+project(':database').projectDir = file('src/database')
+project(':server').projectDir = file('src/server')

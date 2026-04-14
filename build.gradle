@@ -1,0 +1,80 @@
+plugins {
+    id 'java'
+    id 'com.github.johnrengelman.shadow' version '7.1.2'
+}
+
+/*
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+ */
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation group: 'org.postgresql', name: 'postgresql', version: '42.7.3'
+}
+
+task serverJar(type: com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar) {
+    archiveBaseName.set('server')
+
+    dependsOn(
+            ':server:classes',
+            ':api:classes',
+            ':core:classes',
+            ':shared:classes',
+            ':config:classes',
+            ':database:classes'
+    )
+
+    doFirst {
+        from project(':server').sourceSets.main.output
+        from project(':api').sourceSets.main.output
+        from project(':core').sourceSets.main.output
+        from project(':shared').sourceSets.main.output
+        from project(':config').sourceSets.main.output
+        from project(':database').sourceSets.main.output
+    }
+
+    configurations = [project.configurations.runtimeClasspath]
+
+    manifest {
+        attributes 'Main-Class': 'server.Application'
+    }
+
+    archiveClassifier.set('')
+}
+
+task clientJar(type: com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar) {
+    archiveBaseName.set('client')
+
+    dependsOn(
+            ':client:classes',
+            ':api:classes',
+            ':core:classes',
+            ':shared:classes',
+            ':config:classes'
+    )
+
+    doFirst {
+        from project(':client').sourceSets.main.output
+        from project(':api').sourceSets.main.output
+        from project(':core').sourceSets.main.output
+        from project(':shared').sourceSets.main.output
+        from project(':config').sourceSets.main.output
+    }
+
+    configurations = [project.configurations.runtimeClasspath]
+
+    manifest {
+        attributes 'Main-Class': 'client.Application'
+    }
+
+    archiveClassifier.set('')
+}
+
+task allJar(dependsOn: ['serverJar', 'clientJar'])
